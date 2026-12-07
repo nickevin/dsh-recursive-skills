@@ -1,0 +1,65 @@
+{
+  "name": "dsh-recursive-skills",
+  "version": "0.1.0",
+  "description": "Recursive nested SKILL.md discovery provider for DeepSeek Harness",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "locale",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "test": "vitest run",
+    "bench": "node --experimental-strip-types tests/bench.ts",
+    "bench:e2e": "node --experimental-strip-types tests/bench-e2e.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nickevin/dsh-recursive-skills.git"
+  },
+  "homepage": "https://github.com/nickevin/dsh-recursive-skills#readme",
+  "bugs": {
+    "url": "https://github.com/nickevin/dsh-recursive-skills/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "skills",
+    "nested-skills"
+  ],
+  "author": "HAHA",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-skill": "*"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "devDependencies": {
+    "fast-check": "^3.23.2",
+    "vitest": "^3.2.7"
+  }
+}
